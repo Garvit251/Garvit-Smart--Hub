@@ -1,0 +1,217 @@
+</> HTML
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Garvit's Smart Hub</title>
+
+    <style>
+        body {
+            background: #101827;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            margin: 0;
+        }
+
+        header {
+            background: #17243a;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #00e5ff;
+            font-size: 35px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: #1e304a;
+            padding: 25px;
+            margin: 15px auto;
+            border-radius: 15px;
+            max-width: 350px;
+        }
+
+        button {
+            background: #00e5ff;
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: #aaa;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Garvit's Smart Hub 🚀</h1>
+    <p>Welcome to My Digital World!</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🧮 Calculator</h2>
+        <p>Calculate anything easily.</p>
+        <input type="number" id="num1" placeholder="First Number">
+
+<input type="number" id="num2" placeholder="Second Number">
+
+<button onclick="calculate()">Add Numbers</button>
+
+<h2 id="result">Result: 0</h2>
+
+<script>
+function calculate() {
+    let a = Number(document.getElementById("num1").value);
+    let b = Number(document.getElementById("num2").value);
+
+    document.getElementById("result").innerHTML =
+        "Result: " + (a + b);
+}
+</script>
+    </div>
+
+    <div class="card">
+        <h2>🎮 Mini Games</h2>
+        <p>Play fun computer games.</p>
+        <div>
+    <input type="number" id="guess" placeholder="Guess 1 to 10">
+
+    <button onclick="checkGuess()">Check Number</button>
+    <button onclick="newGame()">New Game 🔄</button>
+
+    <h3 id="gameResult">Guess a number!</h3>
+</div>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 10) + 1;
+
+function checkGuess() {
+    let guess = Number(document.getElementById("guess").value);
+
+    if (guess < 1 || guess > 10 || !guess) {
+        document.getElementById("gameResult").innerHTML =
+            "Please enter 1 to 10!";
+    } else if (guess === secretNumber) {
+        document.getElementById("gameResult").innerHTML =
+            "🎉 Correct! You Won!";
+    } else if (guess < secretNumber) {
+        document.getElementById("gameResult").innerHTML =
+            "Try a Bigger Number!";
+    } else {
+        document.getElementById("gameResult").innerHTML =
+            "Try a Smaller Number!";
+    }
+}
+
+function newGame() {
+    secretNumber = Math.floor(Math.random() * 10) + 1;
+    document.getElementById("guess").value = "";
+    document.getElementById("gameResult").innerHTML =
+        "New Game! Guess Again 🎮";
+}
+</script>
+    </div>
+
+    <div class="card">
+        <h2>📚 Study Corner</h2>
+        <p>Learn something new every day.</p>
+        <button onclick="showStudy('Maths')">Maths Formulas</button>
+
+<button onclick="showStudy('Science')">Science Notes</button>
+
+<button onclick="startQuiz()">Science Quiz 🧠</button>
+
+<button onclick="showStudy('English')">English Notes</button>
+
+<div id="studyContent">
+    <h3>Welcome to Study Corner! 📚</h3>
+    Choose a subject.
+</div>
+
+<script>
+function showStudy(subject) {
+
+    let notes ={
+    Maths: `
+    <h3>Class 9 Maths - Chapter 1</h3>
+    <h4>Number Systems</h4>
+    <p>Natural Numbers: 1, 2, 3...</p>
+    <p>Whole Numbers: 0, 1, 2, 3...</p>
+    <p>Integers: ..., -2, -1, 0, 1, 2...</p>
+    <p>Rational Numbers: p/q, where q is not zero.</p>
+    <p>Irrational Numbers: Numbers that cannot be written as p/q.</p>
+    <p>Real Numbers: Rational and Irrational Numbers.</p>
+    `,
+
+    Science: "<h3>Matter in Our Surroundings</h3><p>Matter has mass and occupies space.</p>",
+
+    English: `
+    <h3>English Grammar</h3>
+    <h4>Parts of Speech</h4>
+    <p>Noun: Naming word.</p>
+    <p>Pronoun: Used instead of a noun.</p>
+    <p>Verb: Action word.</p>
+    <p>Adjective: Describing word.</p>
+    <h4>Tenses</h4>
+    <p>Present: I play.</p>
+    <p>Past: I played.</p>
+    <p>Future: I will play.</p>
+    `
+};
+
+    document.getElementById("studyContent").innerHTML =
+        "<h3>" + subject + " Notes</h3>" + notes[subject];
+}
+function startQuiz() {
+    let questions = [
+        ["Matter has:", "Mass and space", "Only colour", "Only shape", "1"],
+        ["How many common states of matter?", "2", "3", "5", "2"],
+        ["Which has a fixed shape?", "Gas", "Liquid", "Solid", "3"],
+        ["Solid changes into liquid by:", "Freezing", "Melting", "Condensation", "2"],
+        ["Which factor affects evaporation?", "Humidity", "Colour", "Shape", "1"]
+    ];
+
+    let score = 0;
+
+    for (let i = 0; i < questions.length; i++) {
+        let q = questions[i];
+        let answer = prompt(
+            "Q" + (i + 1) + ": " + q[0] +
+            "\n1. " + q[1] +
+            "\n2. " + q[2] +
+            "\n3. " + q[3]
+        );
+
+        if (answer === null) break;
+        if (answer.trim() === q[4]) score++;
+    }
+
+    alert("Your Score: " + score + " / 5");
+}
+</script>
+    </div>
+
+</div>
+
+<footer>
+    Made by Garvit ❤️
+</footer>
+
+</body>
+</html>
